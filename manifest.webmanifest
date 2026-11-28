@@ -8,7 +8,28 @@
   "theme_color": "#f6f5ef",
   "orientation": "portrait",
   "icons": [
-    { "src": "/pancake-flip/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/pancake-flip/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/pancake-flip/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pancake-flip/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pancake-flip/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/pancake-flip/",
+  "description": "パンケーキをひっくり返して小さい順に並べるパズルゲーム。最少手数に挑戦できる無料のスマホゲーム。",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "puzzle"
   ]
 }

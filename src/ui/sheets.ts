@@ -24,13 +24,8 @@ function openSheet(body: string, wire?: (root: HTMLElement, close: () => void) =
 
 export function openHelpSheet(): void {
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li>パンケーキが 縦に つまれている。1 まいを タップすると、そのパンケーキと 上の ぜんぶが、まとめて ひっくり返る。</li>
-       <li>いちばん上が 一番ちいさく、下に いくほど 大きい ならびに すれば クリア。</li>
-       <li>大きいのを 下へ はこぶ。はこんだら、そこは さわらずに のこりで くりかえす。</li>
-       <li>手数が すくないほど ★ が ふえる。さいたんは かならず 1 通りだけ。</li>
-     </ul>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>パンケーキをタップすると、そこから上がまとめて裏返ります。上が小さく下が大きい並びにします。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }

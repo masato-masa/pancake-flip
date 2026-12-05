@@ -31,7 +31,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app app-game game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
@@ -39,7 +39,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           </div>
         </div>
         <div class="status-bar">
-          <span class="stat"><span class="stat-label">てすう</span><span class="stat-num moves">0</span><span class="stat-label">さいたん ${level.par}</span></span>
+          <span class="stat"><span class="stat-label">手数</span><span class="stat-num moves">0</span><span class="stat-label">最短 ${level.par}</span></span>
         </div>
       </header>
       <div class="board-wrap">
@@ -49,8 +49,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         </div>
       </div>
       <footer class="footer">
-        <button class="tool undo-btn" type="button" aria-label="もどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
@@ -59,8 +59,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           <div class="stars"></div>
           <p class="message-moves"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージせんたく</button>
           </div>
         </div>
@@ -104,7 +104,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     toastTimer = window.setTimeout(() => (toastEl.hidden = true), 1800);
   };
   if (!settings.seenTip()) {
-    toast('タップした ところから 上を ひっくり返す');
+    toast('タップしたところから上をひっくり返す');
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => (toastEl.hidden = true), 5000);
   }
@@ -115,7 +115,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     deps.store.record(level.id, stars, moves);
     sfx.clear();
     q('.stars').innerHTML = [0, 1, 2].map((i) => `<span class="star${i < stars ? ' on' : ''}" style="--i:${i}">★</span>`).join('');
-    q('.message-moves').textContent = moves <= level.par ? `${moves} 手 — さいたん!` : `${moves} 手 ・ あと ${moves - level.par} へらすと ★3`;
+    q('.message-moves').textContent = moves <= level.par ? `${moves} 手 — 最短!` : `${moves} 手 ・ あと ${moves - level.par} 減らすと ★3`;
     msg.hidden = false;
   }
 
@@ -129,7 +129,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     const k = i + 1;
     if (k < 2) {
       sfx.undo();
-      toast('いちばん上は ひっくり返しても かわらない');
+      toast('一番上はひっくり返してもかわらない');
       return;
     }
     if (!settings.seenTip()) {
@@ -174,7 +174,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     const k = hintMove(stack);
     if (k === null) return;
     pcs[k - 1]!.classList.add('hint');
-    toast(`ここを タップ（上から ${k} まいを ひっくり返す）`);
+    toast(`ここをタップ（上から ${k} まいをひっくり返す）`);
     hintTimer = window.setTimeout(clearHint, 3500);
   };
 

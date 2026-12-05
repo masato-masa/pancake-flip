@@ -63,7 +63,6 @@
         <div class="home">
           <div class="home-art">${Re()}</div>
           <h1 class="home-title">ひっくりパンケーキ</h1>
-          <p class="home-sub">ひっくり返して、大きさ順に並べよう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${o>0?"続きから":"始める"}</button>
             <button class="home-btn select-btn" type="button">ステージを選ぶ</button>
